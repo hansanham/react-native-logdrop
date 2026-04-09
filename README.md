@@ -56,6 +56,45 @@ await DevMetrics.startSession('login_flow');
 DevMetrics.endSession();
 ```
 
+### 4. Network debugging (optional)
+
+```ts
+import { DevMetrics, enableNetworkMetrics } from 'react-native-dev-metrics';
+
+// 앱 시작 시 한 번. 모든 fetch/XHR이 자동 기록됨.
+enableNetworkMetrics(DevMetrics);
+
+// 옵션으로 필터링 가능
+enableNetworkMetrics(DevMetrics, {
+  includeUrls: ['api.example.com'],      // 이 패턴 포함하는 URL만
+  excludeUrls: ['sentry.io', 'analytics'], // 이 패턴 포함하는 URL 제외
+  slowThresholdMs: 500,                   // 500ms 이상만 기록
+  captureResponseHeaders: false,           // 응답 헤더 기록 여부
+  captureRequestHeaders: false,            // 요청 헤더 기록 여부
+});
+```
+
+자동 기록되는 이벤트:
+
+| name | 설명 |
+|---|---|
+| `network` | 정상 완료된 요청 (status, durationMs, requestSize, responseSize) |
+| `network_error` | 네트워크 에러 (연결 실패 등) |
+| `network_timeout` | 타임아웃 |
+
+LLM 분석 예시:
+
+```bash
+# 느린 요청 찾기
+jq -s 'map(select(.name=="network" and .durationMs > 1000))' tmp/dev-metrics/latest.jsonl
+
+# 에러 응답만
+jq -s 'map(select(.name=="network" and .status >= 400))' tmp/dev-metrics/latest.jsonl
+
+# 엔드포인트별 평균 latency
+jq -s 'map(select(.name=="network")) | group_by(.url) | map({url: .[0].url, avg: (map(.durationMs)|add/length), count: length})' tmp/dev-metrics/latest.jsonl
+```
+
 ## Output
 
 `tmp/dev-metrics/latest.jsonl` (symlink → 현재 세션 파일)
