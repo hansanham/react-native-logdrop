@@ -6,7 +6,11 @@
   "types": "src/index.ts",
   "files": [
     "src",
-    "metro"
+    "metro",
+    "ios",
+    "android",
+    "react-native-logdrop.podspec",
+    "react-native.config.js"
   ],
   "keywords": [
     "react-native",
