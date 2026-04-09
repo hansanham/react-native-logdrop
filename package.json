@@ -1,0 +1,28 @@
+{
+  "name": "react-native-dev-metrics",
+  "version": "0.1.0",
+  "description": "Structured dev-time metrics for React Native apps that LLMs can directly analyze",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src",
+    "metro"
+  ],
+  "keywords": [
+    "react-native",
+    "debugging",
+    "metrics",
+    "logging",
+    "llm",
+    "ai-debugging",
+    "developer-tools"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "react-native": ">=0.73"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
