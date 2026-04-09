@@ -1,7 +1,7 @@
 import { NativeModules, Platform, TurboModuleRegistry } from "react-native";
-import type { DevMetricsOptions, MetricItem, MetricSource } from "./types";
+import type { LogDropOptions, MetricItem, MetricSource } from "./types";
 
-const PATH = "/__dev_metrics";
+const PATH = "/__logdrop";
 const DEFAULT_FLUSH_INTERVAL_MS = 200;
 const DEFAULT_MAX_QUEUE = 1000;
 const DEFAULT_PORT = 8081;
@@ -31,7 +31,7 @@ const detectHost = (): string => {
   return Platform.OS === "android" ? "10.0.2.2" : "localhost";
 };
 
-class DevMetricsClient {
+class LogDropClient {
   private queue: MetricItem[] = [];
   private flushTimer: ReturnType<typeof setTimeout> | null = null;
   private flushing = false;
@@ -43,7 +43,7 @@ class DevMetricsClient {
   private hostOverride?: string;
   private portOverride?: number;
 
-  constructor(options: DevMetricsOptions = {}) {
+  constructor(options: LogDropOptions = {}) {
     this.maxQueue = options.maxQueue ?? DEFAULT_MAX_QUEUE;
     this.flushIntervalMs = options.flushIntervalMs ?? DEFAULT_FLUSH_INTERVAL_MS;
     this.hostOverride = options.host;
@@ -125,7 +125,7 @@ class DevMetricsClient {
       this.consecutiveFailures += 1;
       if (this.consecutiveFailures <= 3) {
         console.warn(
-          `[DevMetrics] flush failed (${
+          `[LogDrop] flush failed (${
             this.consecutiveFailures
           }) url=${url} batch=${batch.length} err=${
             (e as Error)?.message ?? String(e)
@@ -142,4 +142,4 @@ class DevMetricsClient {
   }
 }
 
-export { DevMetricsClient };
+export { LogDropClient };

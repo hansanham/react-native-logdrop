@@ -2,20 +2,20 @@
  * Metro config wrapper.
  *
  * Usage:
- *   const { withDevMetrics } = require('react-native-dev-metrics/metro');
+ *   const { withLogDrop } = require('react-native-logdrop/metro');
  *
- *   module.exports = withDevMetrics(mergeConfig(getDefaultConfig(__dirname), config));
+ *   module.exports = withLogDrop(mergeConfig(getDefaultConfig(__dirname), config));
  *
  *   // With options:
- *   module.exports = withDevMetrics(config, {
- *     outputDir: 'tmp/my-metrics',  // default: tmp/dev-metrics
+ *   module.exports = withLogDrop(config, {
+ *     outputDir: 'tmp/my-logs',  // default: tmp/logdrop
  *   });
  */
 
 const { createMiddleware } = require('./middleware');
 
-const withDevMetrics = (metroConfig, options = {}) => {
-  const devMetricsMiddleware = createMiddleware(options);
+const withLogDrop = (metroConfig, options = {}) => {
+  const logDropMiddleware = createMiddleware(options);
 
   const existingEnhance = metroConfig.server?.enhanceMiddleware;
 
@@ -29,11 +29,11 @@ const withDevMetrics = (metroConfig, options = {}) => {
           : middleware;
 
         return (req, res, next) => {
-          devMetricsMiddleware(req, res, () => base(req, res, next));
+          logDropMiddleware(req, res, () => base(req, res, next));
         };
       },
     },
   };
 };
 
-module.exports = { withDevMetrics };
+module.exports = { withLogDrop };

@@ -7,7 +7,7 @@ export type MetricItem = {
   [key: string]: unknown;
 };
 
-export type DevMetricsOptions = {
+export type LogDropOptions = {
   /** Maximum queued items before oldest are dropped. Default: 1000 */
   maxQueue?: number;
   /** Flush interval in ms. Default: 200 */

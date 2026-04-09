@@ -2,16 +2,16 @@
  * Metro middleware — dev-time structured metrics collector.
  *
  * Endpoints:
- *   POST /__dev_metrics              { name, ...payload } or { batch: [...] }
- *   POST /__dev_metrics/session/new  Rotate to a new session file
- *   POST /__dev_metrics/clear        Clear current session
- *   GET  /__dev_metrics/health       { ok, file, totalLines, totalBytes }
+ *   POST /__logdrop              { name, ...payload } or { batch: [...] }
+ *   POST /__logdrop/session/new  Rotate to a new session file
+ *   POST /__logdrop/clear        Clear current session
+ *   GET  /__logdrop/health       { ok, file, totalLines, totalBytes }
  */
 
 const fs = require('fs');
 const path = require('path');
 
-const PREFIX = '/__dev_metrics';
+const PREFIX = '/__logdrop';
 
 const formatTs = () => {
   const d = new Date();
@@ -22,7 +22,7 @@ const formatTs = () => {
 };
 
 const createMiddleware = (options = {}) => {
-  const outDir = options.outputDir || path.resolve(process.cwd(), 'tmp', 'dev-metrics');
+  const outDir = options.outputDir || path.resolve(process.cwd(), 'tmp', 'logdrop');
   const latestLink = path.join(outDir, 'latest.jsonl');
 
   fs.mkdirSync(outDir, { recursive: true });

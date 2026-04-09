@@ -1,6 +1,6 @@
-import type { DevMetricsClient } from "./DevMetrics";
+import type { LogDropClient } from "./LogDrop";
 
-export type NetworkMetricsOptions = {
+export type NetworkLogOptions = {
   /** URL 패턴 필터. 이 패턴을 포함하는 URL만 기록. 비어있으면 전부. */
   includeUrls?: string[];
   /** URL 패턴 제외. 이 패턴을 포함하는 URL은 기록 안 함. */
@@ -22,11 +22,11 @@ type XHRWithMetrics = XMLHttpRequest & {
   };
 };
 
-const SELF_URL_MARKER = "/__dev_metrics";
+const SELF_URL_MARKER = "/__logdrop";
 
 const shouldInclude = (
   url: string,
-  options: NetworkMetricsOptions
+  options: NetworkLogOptions
 ): boolean => {
   if (url.includes(SELF_URL_MARKER)) return false;
 
@@ -64,18 +64,18 @@ const parseHeaders = (headerString: string): Record<string, string> => {
 let enabled = false;
 
 /**
- * 모든 fetch/XMLHttpRequest를 intercept해서 DevMetrics로 기록한다.
+ * 모든 fetch/XMLHttpRequest를 intercept해서 LogDrop으로 기록한다.
  * __DEV__ false면 no-op.
  *
  * @example
  * ```ts
- * import { DevMetrics, enableNetworkMetrics } from 'react-native-dev-metrics';
- * enableNetworkMetrics(DevMetrics);
+ * import { LogDrop, enableNetworkLogs } from 'react-native-logdrop';
+ * enableNetworkLogs(LogDrop);
  * ```
  */
-export const enableNetworkMetrics = (
-  metrics: DevMetricsClient,
-  options: NetworkMetricsOptions = {}
+export const enableNetworkLogs = (
+  metrics: LogDropClient,
+  options: NetworkLogOptions = {}
 ): void => {
   if (!__DEV__) return;
   if (enabled) return;
